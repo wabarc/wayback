@@ -28,7 +28,7 @@ ProtectKernelModules=true
 ProtectKernelTunables=true
 
 # https://www.freedesktop.org/software/systemd/man/systemd.exec.html#ProtectSystem=
-ProtectSystem=strict
+ProtectSystem=full
 
 # https://www.freedesktop.org/software/systemd/man/systemd.exec.html#RestrictRealtime=
 RestrictRealtime=true
