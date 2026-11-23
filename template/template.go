@@ -9,8 +9,8 @@ import (
 	"crypto/sha256"
 	"embed"
 	"fmt"
+	"html/template"
 	"strings"
-	"text/template"
 
 	"github.com/gorilla/mux"
 	"github.com/wabarc/logger"
