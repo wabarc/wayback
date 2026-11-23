@@ -195,7 +195,7 @@ func TestWayback(t *testing.T) {
 		uri  string
 		err  error
 	}{
-		{"without uri", "", fmt.Errorf("URL no found")},
+		{"without uri", "", fmt.Errorf("no valid URL")},
 		{"with uri", server.URL, context.DeadlineExceeded}, // TODO: need a complete testing
 	}
 
@@ -242,7 +242,7 @@ func TestPlayback(t *testing.T) {
 		uri  string
 		err  error
 	}{
-		{"without uri", "", fmt.Errorf("URL no found")},
+		{"without uri", "", fmt.Errorf("no valid URL")},
 		// {"with uri", server.URL, context.DeadlineExceeded}, // TODO: need a complete testing
 	}
 

@@ -169,8 +169,8 @@ func (i *IRC) process(m *irc.Message) error {
 
 	case len(urls) == 0:
 		metrics.IncrementWayback(metrics.ServiceIRC, metrics.StatusRequest)
-		logger.Warn("archives failure, URL no found.")
-		i.reply(m.Name, "URL no found") // nolint:errcheck
+		logger.Warn("archives failure, no valid URL.")
+		i.reply(m.Name, "no valid URL") // nolint:errcheck
 
 	case strings.HasPrefix(text, service.CommandPlayback):
 		return i.playback(m, urls)

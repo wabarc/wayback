@@ -169,8 +169,8 @@ func (t *Twitter) process(ctx context.Context, event twitter.DirectMessageEvent)
 
 	urls := service.MatchURL(t.opts, text)
 	if len(urls) == 0 {
-		logger.Warn("archives failure, URL no found.")
-		return errors.New("Twitter: URL no found")
+		logger.Warn("archives failure, no valid URL.")
+		return errors.New("Twitter: no valid URL")
 	}
 
 	do := func(cols []wayback.Collect, rdx reduxer.Reduxer) error {

@@ -27,7 +27,7 @@ const (
 	MsgWaybackTimeout  = "wayback timeout, please try later."
 )
 
-var ErrMissingURL = fmt.Errorf("URL no found")
+var ErrMissingURL = fmt.Errorf("no valid URL")
 
 type doFunc func(cols []wayback.Collect, rdx reduxer.Reduxer) error
 

@@ -182,10 +182,10 @@ func (m *Matrix) process(ctx context.Context, ev *event.Event) error {
 
 	urls := service.MatchURL(m.opts, text)
 	if len(urls) == 0 {
-		logger.Warn("archives failure, URL no found.")
+		logger.Warn("archives failure, no valid URL.")
 		// Redact message
-		m.redact(ev, "URL no found. Original message: "+text)
-		return errors.New("Matrix: URL no found")
+		m.redact(ev, "no valid URL. Original message: "+text)
+		return errors.New("Matrix: no valid URL")
 	}
 
 	do := func(cols []wayback.Collect, rdx reduxer.Reduxer) error {
@@ -214,10 +214,10 @@ func (m *Matrix) playback(ev *event.Event) error {
 	text := ev.Content.AsMessage().Body
 	urls := service.MatchURL(m.opts, text)
 	// Redact message
-	defer m.redact(ev, "URL no found. Original message: "+text)
+	defer m.redact(ev, "no valid URL. Original message: "+text)
 	if len(urls) == 0 {
-		logger.Warn("playback failure, URL no found.")
-		return errors.New("Matrix: URL no found")
+		logger.Warn("playback failure, no valid URL.")
+		return errors.New("Matrix: no valid URL")
 	}
 
 	cols, err := wayback.Playback(m.ctx, m.opts, urls...)

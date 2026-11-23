@@ -42,12 +42,26 @@ func MatchURL(opts *config.Options, s string) (urls []*url.URL) {
 			if err != nil {
 				return
 			}
-			urls[i] = helper.RealURI(u)
+
+			uri, err := helper.RealURI(u)
+			if err != nil {
+				logger.Warn("invalid uri: %v", err)
+				return
+			}
+			urls[i] = uri
 		}(i)
 	}
 	wg.Wait()
 
-	return removeDuplicates(urls)
+	// Remove nil entries before deduplicating.
+	valid := urls[:0]
+	for _, u := range urls {
+		if u != nil {
+			valid = append(valid, u)
+		}
+	}
+
+	return removeDuplicates(valid)
 }
 
 // ExcludeURL removes URLs based on hostname; it is only available for multiple URLs.

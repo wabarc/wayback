@@ -266,9 +266,9 @@ func (d *Discord) process(m *discord.MessageCreate) (err error) {
 		// don't process message from channel and without mention
 		logger.Debug("message from channel and without mention, skipped")
 	case len(urls) == 0:
-		logger.Warn("archives failure, URL no found.")
+		logger.Warn("archives failure, no valid URL.")
 		metrics.IncrementWayback(metrics.ServiceDiscord, metrics.StatusRequest)
-		d.reply(m, "URL no found.") // nolint:errcheck
+		d.reply(m, "no valid URL.") // nolint:errcheck
 	default:
 		metrics.IncrementWayback(metrics.ServiceDiscord, metrics.StatusRequest)
 		if m, err = d.reply(m, "Queue..."); err != nil {

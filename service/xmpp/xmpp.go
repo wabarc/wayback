@@ -237,7 +237,7 @@ func (x *XMPP) wayback(ctx context.Context, msg messageBody) error {
 
 	urls := service.MatchURL(x.opts, text)
 	if len(urls) == 0 {
-		return x.reply(ctx, msg, "URL no found")
+		return x.reply(ctx, msg, "no valid URL")
 	}
 
 	do := func(cols []wayback.Collect, rdx reduxer.Reduxer) error {
@@ -262,7 +262,7 @@ func (x *XMPP) playback(ctx context.Context, msg messageBody) error {
 
 	urls := service.MatchURL(x.opts, msg.Body)
 	if len(urls) == 0 {
-		return x.reply(ctx, msg, "URL no found")
+		return x.reply(ctx, msg, "no valid URL")
 	}
 
 	cols, err := wayback.Playback(ctx, x.opts, urls...)

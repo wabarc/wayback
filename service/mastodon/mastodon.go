@@ -208,12 +208,12 @@ func (m *Mastodon) process(ctx context.Context, id mastodon.ID, status *mastodon
 
 	urls := service.MatchURL(m.opts, text)
 	if len(urls) == 0 {
-		logger.Warn("archives failure, URL no found.")
+		logger.Warn("archives failure, no valid URL.")
 		// Ensure response once
 		if m.processing[status.ID] == m.opts.PoolingSize() {
-			m.ToMastodon(ctx, "URL no found", string(status.ID))
+			m.ToMastodon(ctx, "no valid URL", string(status.ID))
 		}
-		return errors.New("Mastodon: URL no found")
+		return errors.New("Mastodon: no valid URL")
 	}
 
 	do := func(cols []wayback.Collect, rdx reduxer.Reduxer) error {
@@ -231,8 +231,8 @@ func (m *Mastodon) playback(status *mastodon.Status) error {
 	text := textContent(status.Content)
 	urls := service.MatchURL(m.opts, text)
 	if len(urls) == 0 {
-		logger.Warn("playback failure, URL no found.")
-		return errors.New("Mastodon: URL no found")
+		logger.Warn("playback failure, no valid URL.")
+		return errors.New("Mastodon: no valid URL")
 	}
 
 	cols, err := wayback.Playback(m.ctx, m.opts, urls...)

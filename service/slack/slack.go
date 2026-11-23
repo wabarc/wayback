@@ -281,8 +281,8 @@ func (s *Slack) process(ev *event) (err error) {
 	metrics.IncrementWayback(metrics.ServiceSlack, metrics.StatusRequest)
 	if len(urls) == 0 {
 		// nolint:errcheck
-		s.reply(ev, "URL no found.")
-		return errors.New("URL no found")
+		s.reply(ev, "no valid URL.")
+		return errors.New("no valid URL")
 	}
 
 	ev, err = s.reply(ev, "Queue...")

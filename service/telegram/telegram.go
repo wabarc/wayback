@@ -236,9 +236,9 @@ func (t *Telegram) process(message *telegram.Message) (err error) {
 		// nolint:errcheck
 		t.reply(message, fmt.Sprintf("/%s is an illegal command%s", command, fallback))
 	case len(urls) == 0:
-		logger.Warn("archives failure, URL no found.")
+		logger.Warn("archives failure, no valid URL.")
 		metrics.IncrementWayback(metrics.ServiceTelegram, metrics.StatusRequest)
-		t.reply(message, "URL no found.") // nolint:errcheck
+		t.reply(message, "no valid URL.") // nolint:errcheck
 	default:
 		metrics.IncrementWayback(metrics.ServiceTelegram, metrics.StatusRequest)
 		request, err := t.reply(message, "Queue...")
