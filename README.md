@@ -299,9 +299,10 @@ This software is released under the terms of the GNU General Public License v3.0
 
 ## Credits
 
-| <a href="https://fyrastack.com"><img src="https://fyrastack.com/logo.svg" width="50" height="50"></a> | **Virtual machines provided by [Fyra Stack](https://fyrastack.com/)** |
+| <a href="https://fyrastack.com"><img src="https://fyrastack.com/logo.svg" width="50" height="50" alt="Fyra Stack"></a> | **Virtual machines provided by [Fyra Stack](https://fyrastack.com/)** |
 | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| <img src="https://github.com/DartNode-com.png" width="50">                      | **Hosted on [DartNode](https://dartnode.com) for development**   |
+| <img src="https://github.com/DartNode-com.png" width="50" alt="DartNode">                      | **Hosted on [DartNode](https://dartnode.com) for development**   |
+| <img src="https://github.com/vultr.png" width="50" alt="Vultr">                      | **Cloud Infrastructure partner [Vultr](https://vultr.com)**   |
 
 <!-- https://dartnode.com/branding/DN-Open-Source-sm.png -->
 <!-- Verified on DartNode: DNOS-4917530F -->
