@@ -143,7 +143,7 @@ func (s *Slack) Serve() (err error) {
 
 	logger.Info("starting slack service...")
 	// Block until context done
-	if err = s.client.RunContext(s.ctx); err != nil && err != context.Canceled {
+	if err = s.client.RunContext(s.ctx); err != context.Canceled {
 		return err
 	}
 
@@ -163,7 +163,7 @@ func (s *Slack) handleRequest(evt socketmode.Event) {
 	}
 	logger.Debug("event received: %+v", eventsAPIEvent)
 
-	s.client.Ack(*evt.Request)
+	s.client.Ack(*evt.Request) // nolint:errcheck
 
 	switch eventsAPIEvent.Type {
 	case slackevents.CallbackEvent:
@@ -198,7 +198,7 @@ func (s *Slack) handleButton(evt socketmode.Event) {
 	}
 	logger.Debug("interaction received: %+v", callback)
 
-	s.client.Ack(*evt.Request)
+	s.client.Ack(*evt.Request) // nolint:errcheck
 
 	switch callback.Type {
 	case slack.InteractionTypeBlockActions:
@@ -230,6 +230,7 @@ func (s *Slack) handleCommand(evt socketmode.Event) {
 	switch strings.TrimPrefix(cmd.Command, "/") {
 	case service.CommandHelp:
 		payload = map[string]interface{}{
+			// nolint:goconst
 			"blocks": []slack.Block{
 				slack.NewSectionBlock(
 					&slack.TextBlockObject{
@@ -269,7 +270,7 @@ func (s *Slack) handleCommand(evt socketmode.Event) {
 			}}
 	default:
 	}
-	s.client.Ack(*evt.Request, payload)
+	s.client.Ack(*evt.Request, payload) // nolint:errcheck
 }
 
 func (s *Slack) process(ev *event) (err error) {
@@ -443,6 +444,7 @@ func (s *Slack) reply(ev *event, text string, options ...slack.MsgOption) (*even
 		return ev, errors.New("text empty")
 	}
 
+	// nolint:prealloc
 	msgOpts := []slack.MsgOption{
 		slack.MsgOptionText(text, false),
 		slack.MsgOptionTS(ev.TimeStamp), // reply as thread
@@ -466,6 +468,7 @@ func (s *Slack) edit(channel, timestamp string, text string, options ...slack.Ms
 		return "", errors.New("text empty")
 	}
 
+	// nolint:prealloc
 	msgOpts := []slack.MsgOption{
 		slack.MsgOptionText(text, false),
 		slack.MsgOptionDisableMarkdown(),

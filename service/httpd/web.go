@@ -150,7 +150,7 @@ func (web *web) showWebManifest(w http.ResponseWriter, r *http.Request) {
 		ThemeColor:  "#f7f7f7",
 		StartURL:    "/",
 		Icons: []webManifestIcon{
-			{Source: template.Path(web.router, "icon", "filename", "icon-120.png"), Sizes: "120x120", Type: "image/png"},
+			{Source: template.Path(web.router, "icon", "filename", "icon-120.png"), Sizes: "120x120", Type: "image/png"}, // nolint:goconst
 			{Source: template.Path(web.router, "icon", "filename", "icon-192.png"), Sizes: "192x192", Type: "image/png"},
 			{Source: template.Path(web.router, "icon", "filename", "icon-512.png"), Sizes: "512x512", Type: "image/png"},
 		},
@@ -188,7 +188,7 @@ func (web *web) showAppIcon(w http.ResponseWriter, r *http.Request) {
 	ext := path.Ext(filename)
 	w.Header().Set("Cache-Control", "max-age=2592000")
 	w.Header().Set("Content-Type", mime.TypeByExtension(ext))
-	w.Write(blob) // nolint:errcheck
+	w.Write(blob) // nolint:errcheck,gosec
 }
 
 func (web *web) showJavascript(w http.ResponseWriter, r *http.Request) {
@@ -326,7 +326,7 @@ func (web *web) playback(w http.ResponseWriter, r *http.Request) {
 }
 
 func transform(cols []wayback.Collect) template.Collector {
-	collects := []template.Collect{}
+	collects := []template.Collect{} // nolint:prealloc
 	for _, col := range cols {
 		collects = append(collects, template.Collect{
 			Slot: col.Arc,

@@ -16,6 +16,8 @@ import (
 
 // Common status values
 const (
+	namespace = "wayback"
+
 	ServiceIRC      = "irc"
 	ServiceWeb      = "web"
 	ServiceSlack    = "slack"
@@ -48,25 +50,25 @@ const (
 // Prometheus Metrics
 var (
 	waybackGauge = prometheus.NewGaugeVec(prometheus.GaugeOpts{
-		Namespace: "wayback",
+		Namespace: namespace,
 		Name:      "wayback",
 		Help:      "Total number of wayback requests from configured services",
-	}, []string{"from", "status"})
+	}, []string{"from", "status"}) // nolint:goconst
 
 	playbackGauge = prometheus.NewGaugeVec(prometheus.GaugeOpts{
-		Namespace: "wayback",
+		Namespace: namespace,
 		Name:      "playback",
 		Help:      "Total number of playback requests from configured services",
 	}, []string{"from", "status"})
 
 	publishGauge = prometheus.NewGaugeVec(prometheus.GaugeOpts{
-		Namespace: "wayback",
+		Namespace: namespace,
 		Name:      "publish",
 		Help:      "Total number of wayback results published to configured services",
 	}, []string{"desc", "status"})
 
 	buildInfoGauge = prometheus.NewGaugeFunc(prometheus.GaugeOpts{
-		Namespace: "wayback",
+		Namespace: namespace,
 		Name:      "info",
 		Help:      "The build information of wayback service",
 		ConstLabels: prometheus.Labels{

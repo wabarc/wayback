@@ -9,6 +9,7 @@ import (
 	"github.com/wabarc/wayback/config"
 )
 
+// nolint:goconst
 var Collects = []wayback.Collect{
 	{
 		Arc: config.SLOT_IA,

@@ -4,6 +4,7 @@
 #
 version: "2"
 run:
+  go: "1.26"
   issues-exit-code: 1
   tests: false
 linters:

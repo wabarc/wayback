@@ -21,7 +21,11 @@ import (
 	"golang.org/x/net/publicsuffix"
 )
 
-const filename = "sites"
+const (
+	filename  = "sites"
+	youtubeDL = "youtube-dl"
+	ffmpeg    = "ffmpeg"
+)
 
 //go:embed sites
 var sites embed.FS
@@ -29,10 +33,10 @@ var sites embed.FS
 var (
 	managedMediaSites = make(map[string]struct{})
 
-	_, existFFmpeg       = exists("ffmpeg")
+	_, existFFmpeg       = exists(ffmpeg)
 	youget, existYouGet  = exists("you-get")
 	ytdl, existYoutubeDL = func() (string, bool) {
-		if ytdlPath, ok := exists("youtube-dl"); ok {
+		if ytdlPath, ok := exists(youtubeDL); ok {
 			return ytdlPath, ok
 		}
 		return exists("yt-dlp")
@@ -177,7 +181,7 @@ func (m media) viaYoutubeDL(ctx context.Context, cfg *config.Options) string {
 		args = append(args, "--verbose", "--print-traffic")
 	}
 	// These arguments are different between youtube-dl and yt-dlp
-	if ytdlCmd == "youtube-dl" {
+	if ytdlCmd == youtubeDL {
 		args = append(args, "--no-color", "--no-check-certificate")
 	} else {
 		args = append(args, "--color=no_color", "--no-check-certificates")
@@ -215,10 +219,10 @@ func (m media) viaYouGet(ctx context.Context, cfg *config.Options) string {
 func exists(tool string) (string, bool) {
 	var locations []string
 	switch tool {
-	case "ffmpeg":
-		locations = []string{"ffmpeg", "ffmpeg.exe"}
-	case "youtube-dl":
-		locations = []string{"youtube-dl"}
+	case ffmpeg:
+		locations = []string{ffmpeg, ffmpeg + ".exe"}
+	case youtubeDL:
+		locations = []string{youtubeDL}
 	case "yt-dlp":
 		locations = []string{"yt-dlp"}
 	case "you-get":

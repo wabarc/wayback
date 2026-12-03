@@ -186,9 +186,8 @@ func UploadToSlack(client *slack.Client, opts *config.Options, art reduxer.Artif
 }
 
 // UploadToTelegram composes files into an album by the given artifact.
-func UploadToTelegram(opts *config.Options, art reduxer.Artifact, caption string) telegram.Album {
+func UploadToTelegram(opts *config.Options, art reduxer.Artifact, caption string) (album telegram.Album) {
 	upper := opts.MaxAttachSize("telegram")
-	var album telegram.Album
 	for _, fp := range filterArtifact(art, upper) {
 		logger.Debug("append document: %s", fp)
 		album = append(album, &telegram.Document{
