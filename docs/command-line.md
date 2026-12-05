@@ -39,6 +39,13 @@ Flags:
 
 ## Examples
 
+The examples below assume that `wayback` is available on your `PATH`. If you downloaded a Windows release and have not added its directory to `PATH`, invoke the executable by its filename (or full path) from the directory where it was saved, adjusting the filename to match your download:
+
+```powershell
+.\wayback-windows-amd64.exe --ia https://www.wikipedia.org
+.\wayback-windows-amd64.exe --ia https://www.fsf.org https://www.eff.org
+```
+
 Wayback one or more url to *Internet Archive* **and** *archive.today*:
 
 ```sh
