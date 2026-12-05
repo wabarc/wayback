@@ -87,7 +87,7 @@ jobs:
           check-latest: true
 
       - name: Set up IPFS
-        uses: wabarc/.github/ipfs@main
+        uses: wabarc/.github/ipfs@b33ff42bda382876f4de32af1eedcb8caca7504a
 
       - name: Set up Tor
         uses: tor-actions/setup-tor@64121bc84235ab7038224e8ce08601efdb9bd8d9
