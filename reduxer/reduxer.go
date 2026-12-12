@@ -175,6 +175,11 @@ func Do(ctx context.Context, opts *config.Options, urls ...*url.URL) (Reduxer, e
 			logger.Debug("create warc for %s failed: %v", in, err)
 			return ""
 		}
+		if warcHasInternal(path) {
+			logger.Warn("warc for %s fetched an internal address, discarded", in)
+			os.Remove(path) // nolint:errcheck
+			return ""
+		}
 		return path
 	}
 
@@ -369,6 +374,7 @@ func singleFile(ctx context.Context, opts *config.Options, inp io.Reader, dir, u
 		SkipResourceURLError: true,
 		RequestTimeout:       3 * time.Second,
 		EnableVerboseLog:     opts.HasDebugMode(),
+		Transport:            newPublicOnlyTransport(),
 	}
 	arc.Validate()
 

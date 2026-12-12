@@ -35,7 +35,7 @@ const content = `<html>
     <p>This domain is for use in illustrative examples in documents. You may use this
     domain in literature without prior coordination or asking for permission.</p>
     <p><a href="https://www.iana.org/domains/example">More information...</a></p>
-    <p><img src="/image.png"></p>
+    <p><img src="https://placehold.co/1x1"></p>
 </div>
 </body>
 </html>
@@ -153,7 +153,7 @@ func TestSingleFile(t *testing.T) {
 	mux.HandleFunc("/", handleResponse)
 	defer server.Close()
 
-	exp := `<img src="data:image/png;base64,`
+	exp := `<img src="data:image`
 	if strings.Contains(content, exp) {
 		t.Fatal(`unexpected sample html page`)
 	}
