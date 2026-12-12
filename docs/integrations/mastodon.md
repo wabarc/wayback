@@ -38,4 +38,4 @@ Additionally, you must specify the Mastodon server by setting the `WAYBACK_MASTO
 
 ## Further reading
 
-- [Fediverse Observer](https://mastodon.fediverse.observer/list)
+- [Statistics for Mastoton](https://piefed.social/statistics?software=Mastodon)

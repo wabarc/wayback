@@ -36,4 +36,4 @@ title: Mastodon
 
 ## 相关资料
 
-- [Fediverse Observer](https://mastodon.fediverse.observer/list)
+- [Statistics for Mastoton](https://piefed.social/statistics?software=Mastodon)
