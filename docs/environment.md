@@ -102,11 +102,28 @@ Use the `-c` / `--config` option to specify the build definition file to use.
 | -                   | `WAYBACK_ONION_LOCAL_PORT`        | `8964`                     | Local port for Tor Hidden Service, also support for a **reverse proxy**. This is ignored if `WAYBACK_LISTEN_ADDR` is set. |
 | -                   | `WAYBACK_ONION_REMOTE_PORTS`      | `80`                       | Remote ports for Tor Hidden Service, e.g. `WAYBACK_ONION_REMOTE_PORTS=80,81` |
 | -                   | `WAYBACK_ONION_DISABLED`          | `false`                    | Disable onion service                                        |
-| -                   | `WAYBACK_LLM_PROVIDER`            | ``                         | Enables AI-enhanced summary, supported: `cohere`, `openrouter`, `requesty` |
-| -                   | `WAYBACK_LLM_BASE_URL`            | ``                         | LLM API base URL                                             |
-| -                   | `WAYBACK_LLM_APIKEY`              | ``                         | LLM API key                                                  |
-| -                   | `WAYBACK_LLM_MODEL`               | ``                         | LLM model. Each provider has a sensible default: cohere: command-a-03-2025 \| openrouter: openrouter/auto \| requesty: openai/gpt-4o-mini. |
+| -                   | `WAYBACK_LLM_PROVIDER`            | -                          | Optional [article summarizer](#article-summaries). Leave unset for local summaries. |
+| -                   | `WAYBACK_LLM_BASE_URL`            | -                          | Ollama server URL. Defaults to HTTP on `localhost:11434`. Hosted providers use fixed endpoints. |
+| -                   | `WAYBACK_LLM_APIKEY`              | -                          | API key for the selected hosted provider. |
+| -                   | `WAYBACK_LLM_MODEL`               | -                          | Override the selected provider’s default model. |
 | -                   | `WAYBACK_SLOT`                    | -                          | Pinning service for IPFS mode of pinner, see [ipfs-pinner](https://github.com/wabarc/ipfs-pinner#supported-pinning-services) |
 | -                   | `WAYBACK_APIKEY`                  | -                          | API key for pinning service                                  |
 | -                   | `WAYBACK_SECRET`                  | -                          | API secret for pinning service                               |
 | -                   | `WAYBACK_PRIVACY_URL`             | -                          | Privacy policy URL                                      |
+
+## Article summaries
+
+Leave `WAYBACK_LLM_PROVIDER` unset to use Wayback's local summarizer. A hosted
+provider receives the extracted article text for each page. Set `WAYBACK_LLM_APIKEY`
+to a key from that provider and replace it when switching providers.
+
+| `WAYBACK_LLM_PROVIDER` | Default model | Get an API key |
+| --- | --- | --- |
+| `cohere` | `command-a-03-2025` | [Cohere](https://cohere.com) |
+| `ollama` | `llama3.1:8b` | Not required |
+| `openrouter` | `openrouter/auto` | [OpenRouter](https://openrouter.ai/keys) |
+| `requesty` | `openai/gpt-4o-mini` | [Requesty](https://app.requesty.ai/api-keys) |
+| `xindu` | `gpt-6.3-astra` | [Xindu](https://xindu.xyz) |
+
+Set `WAYBACK_LLM_MODEL` to a model your key can access. For example, with
+`xindu` you can select `claude-opus-5-6` or `gemini-4-argon` if available.
