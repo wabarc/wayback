@@ -103,7 +103,7 @@ Use the `-c` / `--config` option to specify the build definition file to use.
 | -                   | `WAYBACK_ONION_REMOTE_PORTS`      | `80`                       | Remote ports for Tor Hidden Service, e.g. `WAYBACK_ONION_REMOTE_PORTS=80,81` |
 | -                   | `WAYBACK_ONION_DISABLED`          | `false`                    | Disable onion service                                        |
 | -                   | `WAYBACK_LLM_PROVIDER`            | -                          | Optional [article summarizer](#article-summaries). Leave unset for local summaries. |
-| -                   | `WAYBACK_LLM_BASE_URL`            | -                          | Ollama server URL (default `http://localhost:11434`). Hosted providers use fixed endpoints. |
+| -                   | `WAYBACK_LLM_BASE_URL`            | -                          | Ollama server URL. Defaults to HTTP on `localhost:11434`. Hosted providers use fixed endpoints. |
 | -                   | `WAYBACK_LLM_APIKEY`              | -                          | API key for the selected hosted provider. |
 | -                   | `WAYBACK_LLM_MODEL`               | -                          | Override the selected provider’s default model. |
 | -                   | `WAYBACK_SLOT`                    | -                          | Pinning service for IPFS mode of pinner, see [ipfs-pinner](https://github.com/wabarc/ipfs-pinner#supported-pinning-services) |
