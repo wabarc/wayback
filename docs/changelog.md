@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 <!-- markdownlint-disable -->
 ## [Unreleased]
 
+### Added
+- Add Xindu as an optional article summarizer
+
+### Fixed
+- Report errors from OpenRouter and Requesty instead of returning the original article as its summary
+- Skip requests without a gateway key and prevent redirects from forwarding the article
+
 ## [0.21.1] - 2026-07-05
 
 ### Changed

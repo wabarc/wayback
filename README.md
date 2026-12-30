@@ -212,7 +212,13 @@ cat url.txt | wayback
 
 #### Configuration Parameters
 
-Look at the [full list of configuration options](docs/environment.md).
+Wayback summarizes articles locally by default. To use a model, set `WAYBACK_LLM_PROVIDER`
+to `ollama`, `cohere`, `openrouter`, `requesty`, or `xindu`. Hosted providers receive the
+extracted article text. Get an API key from [Cohere](https://cohere.com),
+[OpenRouter](https://openrouter.ai/keys), [Requesty](https://app.requesty.ai/api-keys),
+or [Xindu](https://xindu.xyz) and set `WAYBACK_LLM_APIKEY` for the provider you selected.
+
+See [configuration options](docs/environment.md#article-summaries) for model defaults and overrides.
 
 ## Deployment
 

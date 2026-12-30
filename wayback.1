@@ -225,18 +225,18 @@ Directory to store binary file, e.g. PDF, html file\&.
 Max size to limit download stream media. default 512MB\&.
 .TP
 .B WAYBACK_LLM_PROVIDER
-Enables AI-enhanced summary. Provider options: cohere | openrouter | requesty\&.
+Optional article summarizer: cohere | ollama | openrouter | requesty | xindu\&.
 .TP
 .B WAYBACK_LLM_BASE_URL
-LLM API base URL\&.
+Ollama server URL. Hosted providers use fixed endpoints\&.
 .TP
 .B WAYBACK_LLM_APIKEY
-LLM API key\&.
+API key for the selected hosted provider\&.
 .TP
 .B WAYBACK_LLM_MODEL
 LLM model. Each provider has a sensible default:
 .br
-cohere: command-a-03-2025 | openrouter: openrouter/auto | requesty: openai/gpt-4o-mini\&.
+cohere: command-a-03-2025 | ollama: llama3.1:8b | openrouter: openrouter/auto | requesty: openai/gpt-4o-mini | xindu: gpt-6.3-astra\&.
 .TP
 .B WAYBACK_MEDIA_SITES
 Extra media websites wish to be supported, separate with comma\&.
